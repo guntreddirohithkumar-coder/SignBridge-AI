@@ -2,78 +2,124 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIGNBRIDGE AI</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SIGNBRIDGE AI | One Language</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"
+            crossorigin="anonymous"></script>
 </head>
 
 <body>
 
 <header>
     <div class="logo">SIGN<span>BRIDGE</span> AI</div>
-    <div class="status">● AI ONLINE</div>
+    <div class="status">● AI SYSTEM READY</div>
 </header>
 
 <main>
 
     <section class="hero">
-        <p class="tagline">BREAKING COMMUNICATION BARRIERS</p>
-        <h1>Your Hands.<br><span>Our AI.</span> One Language.</h1>
-        <p>Convert hand signs into text and speech instantly.</p>
+        <div class="tagline">AI POWERED SIGN LANGUAGE TECHNOLOGY</div>
+
+        <h1>OUR AI. <span>One Language.</span></h1>
+
+        <p class="description">
+            Breaking communication barriers through intelligent
+            hand-sign detection and accessible technology.
+        </p>
     </section>
 
     <section class="workspace">
 
+        <!-- CAMERA PANEL -->
+
         <div class="camera-panel">
-            <h2>Live Hand Detection</h2>
+
+            <div class="panel-heading">
+                <h2>Live Hand Detection</h2>
+                <span>● LIVE CAMERA</span>
+            </div>
 
             <div class="camera-box">
-                <video id="camera" autoplay playsinline></video>
+
+                <video id="camera"
+                       autoplay
+                       playsinline
+                       muted></video>
+
                 <canvas id="output"></canvas>
 
                 <div id="cameraMessage">
-                    Camera preview will appear here
+                    Click START CAMERA to begin
                 </div>
-            </div>
 
-            <p id="cameraStatus">Camera Off</p>
+            </div>
 
             <div class="controls">
-                <button id="startBtn">Start Camera</button>
-                <button id="stopBtn" class="secondary">Stop Camera</button>
+
+                <button id="startBtn">
+                    START CAMERA
+                </button>
+
+                <button id="stopBtn" class="secondary">
+                    STOP CAMERA
+                </button>
+
             </div>
+
+            <p id="detectionStatus">
+                Waiting for camera...
+            </p>
+
         </div>
 
+        <!-- RESULT PANEL -->
+
         <div class="result-panel">
+
             <h2>Recognition Result</h2>
-            <p>Your recognized alphabet:</p>
+
+            <p class="muted">
+                Your detected hand status will appear here.
+            </p>
 
             <div class="result-box">
-                <span id="result">--</span>
+                <div id="result">—</div>
             </div>
-
-            <p id="detectionStatus">Waiting for hand...</p>
 
             <div class="controls">
-                <button id="speakBtn">🔊 Speak</button>
-                <button id="clearBtn" class="secondary">Clear</button>
+
+                <button id="speakBtn">
+                    SPEAK
+                </button>
+
+                <button id="clearBtn" class="secondary">
+                    CLEAR
+                </button>
+
             </div>
+
+            <p class="muted">
+                SIGNBRIDGE AI helps connect people through
+                accessible communication technology.
+            </p>
+
         </div>
 
     </section>
 
-    <footer>
-        SIGNBRIDGE AI © 2026<br>
-        Technology for Everyone
-    </footer>
-
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.js"></script>
+<footer>
+    © 2026 SIGNBRIDGE AI | OUR AI. ONE LANGUAGE.
+    <br><br>
+    Built for accessible communication.
+</footer>
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 
